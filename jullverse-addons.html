@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Addons de WoW Forever · Jullverse</title>
-<meta name="description" content="Los 179 addons del cliente WoW Forever 1.60.1.">
+<meta name="description" content="Los 203 addons del cliente WoW Forever 1.60.1.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -562,11 +562,11 @@ footer{border-top:1px solid var(--border);padding:2.5rem 1.5rem;text-align:cente
 <header class="pg-head">
   <div class="crumb"><a href="jullverse.html">Jullverse</a> / Addons</div>
   <h1>Addons de <span>WoW Forever</span></h1>
-  <p>Los 179 addons que uso en el cliente 1.60.1. Qué hace cada uno, versión exacta y comando para abrirlo.</p>
+  <p>Los 203 addons que uso en el cliente 1.60.1. Qué hace cada uno, versión exacta y comando para abrirlo.</p>
   <div class="wf-stats">
-    <div class="wf-stat"><b>179</b><span>Addons</span></div>
-    <div class="wf-stat"><b>66</b><span>Fichas</span></div>
-    <div class="wf-stat"><b>15</b><span>Suites</span></div>
+    <div class="wf-stat"><b>203</b><span>Addons</span></div>
+    <div class="wf-stat"><b>70</b><span>Fichas</span></div>
+    <div class="wf-stat"><b>16</b><span>Suites</span></div>
     <div class="wf-stat"><b>0</b><span>Incompatibles</span></div>
   </div>
 </header>
@@ -579,7 +579,7 @@ footer{border-top:1px solid var(--border);padding:2.5rem 1.5rem;text-align:cente
       <div class="wf-search">
         <input id="wfSearch" type="text" placeholder="Buscar addon, función o comando… (ej: questie, subasta, /dbm)" autocomplete="off">
       </div>
-      <div class="wf-count"><b id="wfShown">0</b> de 179 addons</div>
+      <div class="wf-count"><b id="wfShown">0</b> de 203 addons</div>
     </div>
     <div class="wf-chips" id="wfChips"></div>
   </div>
@@ -618,7 +618,8 @@ const ICON_FILE = {
   polestar:"polestar", bigwigs:"bigwigs", platynator:"platynator", maputils:"maputils",
   pawn:"pawn", offhand:"offhand", lfgforever:"lfgforever", forevercore:"forevercore",
   deletecheapest:"deletecheapestitem", fame:"foreverambientmusicextended",
-  professionatlas:"professionatlas", itemtree:"itemtree", mastercraft:"mastercraft", miniauras:"miniauras"
+  professionatlas:"professionatlas", itemtree:"itemtree", mastercraft:"mastercraft", miniauras:"miniauras",
+  dungeonnav:"dungeonnav", huntersguide:"huntersguide", sendafh:"sendafh", ilevelpeek:"ilevelpeek"
 };
 
 const DATA = [
@@ -692,6 +693,11 @@ const DATA = [
   cmd:"/fi"
 },
 {
+  id:"ilevelpeek", name:"iLevelPeek Forever", cat:"interfaz", ver:"1.2.1", forever:true,
+  desc:"Añade el nivel de objeto, el color de clase y el rango de hermandad a las descripciones de jugadores y NPC. Se ve de un vistazo con quién estás jugando.",
+  cmd:null
+},
+{
   id:"blizzmove", name:"BlizzMove", cat:"interfaz", ver:"v3.8.7", tag:"Suite",
   desc:"Permite mover y escalar casi cualquier ventana de Blizzard: personaje, talentos, subasta, correo, mapa, libro de hechizos. Arrastras la ventana y su posición se guarda.",
   cmd:null,
@@ -762,6 +768,11 @@ const DATA = [
   cmd:null
 },
 {
+  id:"dungeonnav", name:"Dungeon Maps Navigation", cat:"mapas", ver:"1.12.0",
+  desc:"Mapas de todas las mazmorras y bandas, piso por piso, con los jefes, el botín de cada uno y tu posición dentro del mapa. Para saber dónde estás sin salir de la instancia.",
+  cmd:null
+},
+{
   id:"tomtom", name:"TomTom", cat:"mapas", ver:"v4.4.0-release",
   desc:"Navegación por coordenadas. Le pegas una coordenada o un waypoint y te dibuja la flecha y el punto en el mapa y minimapa.",
   cmd:"/tomtom"
@@ -789,35 +800,63 @@ const DATA = [
   ]
 },
 {
-  id:"polestar", name:"Polestar", cat:"misiones", ver:"0.4.0.1", tag:"Suite", forever:true,
+  id:"polestar", name:"Polestar", cat:"misiones", ver:"0.4.4.2", tag:"Suite", forever:true,
   desc:"Guías de leveo para WoW Forever con pasos, flechas y waypoints en el mapa, más base de datos de misiones, objetos y NPC. Su propio navegador de rutas por facción y raza, y paquetes de idioma con español incluido.",
   cmd:"/polestar",
   modules:[
-    ["Polestar","0.4.0.1","Addon principal: guía activa, pasos y ventana."],
-    ["Polestar_Guides","0.4.0.1","Las rutas de leveo: facción y raza."],
-    ["Polestar_Guides_Alliance","0.4.0.1","Rutas de la Alianza."],
-    ["Polestar_Guides_Horde","0.4.0.1","Rutas de la Horda."],
-    ["Polestar_Guides_Human","0.4.0.1","Ruta de humano."],
-    ["Polestar_Guides_Dwarf","0.4.0.1","Ruta de enano."],
-    ["Polestar_Guides_Gnome","0.4.0.1","Ruta de gnomo."],
-    ["Polestar_Guides_NightElf","0.4.0.1","Ruta de elfo de la noche."],
-    ["Polestar_Guides_Orc","0.4.0.1","Ruta de orco."],
-    ["Polestar_Guides_Tauren","0.4.0.1","Ruta de tauren."],
-    ["Polestar_Guides_Troll","0.4.0.1","Ruta de trol."],
-    ["Polestar_Guides_Scourge","0.4.0.1","Ruta de no-muerto."],
-    ["Polestar_Guides_Skyborne","0.4.0.1","Ruta de skyborne."],
-    ["Polestar_Nav","0.4.0.1","Navegación: cálculo de rutas."],
-    ["Polestar_Nav_EK","0.4.0.1","Datos de navegación de Rápidos del Este."],
-    ["Polestar_Nav_Kalimdor","0.4.0.1","Datos de navegación de Kalimdor."],
-    ["Polestar_QuestDB","0.4.0.1","Base de datos de misiones."],
-    ["Polestar_ItemDB","0.4.0.1","Base de datos de objetos."],
-    ["Polestar_Codex","0.4.0.1","Textos y fichas de la guía."],
-    ["Polestar_esES","0.4.0.1","Español de España."],
-    ["Polestar_esMX","0.4.0.1","Español de Latinoamérica."],
-    ["Polestar_Experimental","0.4.0.1","Guías experimentales de las zonas nuevas (alfa)."],
-    ["Polestar_Options","0.4.0.1","Ventana de configuración y sus vistas previas."],
-    ["Polestar_Looks","0.4.0.1","Temas del visor: Forever, Blizzard, Classic y Hearth."],
-    ["Polestar_SkinAPI","0.4.0.1","Base para los temas de visor."]
+    ["Polestar","0.4.4.2","Addon principal: guía activa, pasos y ventana."],
+    ["Polestar_Guides","0.4.4.2","Las rutas de leveo: facción y raza."],
+    ["Polestar_Guides_Alliance","0.4.4.2","Rutas de la Alianza."],
+    ["Polestar_Guides_Horde","0.4.4.2","Rutas de la Horda."],
+    ["Polestar_Guides_Human","0.4.4.2","Ruta de humano."],
+    ["Polestar_Guides_Dwarf","0.4.4.2","Ruta de enano."],
+    ["Polestar_Guides_Gnome","0.4.4.2","Ruta de gnomo."],
+    ["Polestar_Guides_NightElf","0.4.4.2","Ruta de elfo de la noche."],
+    ["Polestar_Guides_Orc","0.4.4.2","Ruta de orco."],
+    ["Polestar_Guides_Tauren","0.4.4.2","Ruta de tauren."],
+    ["Polestar_Guides_Troll","0.4.4.2","Ruta de trol."],
+    ["Polestar_Guides_Scourge","0.4.4.2","Ruta de no-muerto."],
+    ["Polestar_Guides_Skyborne","0.4.4.2","Ruta de skyborne."],
+    ["Polestar_Nav","0.4.4.2","Navegación: cálculo de rutas."],
+    ["Polestar_Nav_EK","0.4.4.2","Datos de navegación de Rápidos del Este."],
+    ["Polestar_Nav_Kalimdor","0.4.4.2","Datos de navegación de Kalimdor."],
+    ["Polestar_QuestDB","0.4.4.2","Base de datos de misiones."],
+    ["Polestar_ItemDB","0.4.4.2","Base de datos de objetos."],
+    ["Polestar_Codex","0.4.4.2","Textos y fichas de la guía."],
+    ["Polestar_esES","0.4.4.2","Español de España."],
+    ["Polestar_esMX","0.4.4.2","Español de Latinoamérica."],
+    ["Polestar_Experimental","0.4.4.2","Guías experimentales de las zonas nuevas (alfa)."],
+    ["Polestar_Options","0.4.4.2","Ventana de configuración y sus vistas previas."],
+    ["Polestar_Looks","0.4.4.2","Temas del visor: Forever, Blizzard, Classic y Hearth."],
+    ["Polestar_SkinAPI","0.4.4.2","Base para los temas de visor."],
+    ["Polestar_Arcade","0.4.4.2","Juegos para los vuelos largos."],
+    ["Polestar_FreeMode","0.4.4.2","Modo libre: tus propias misiones como guía."],
+    ["Polestar_Skins","0.4.4.2","Los diez temas del visor y el diseño Atlas."]
+  ]
+},
+{
+  id:"sendafh", name:"SendaFH", cat:"misiones", ver:"0.7.1", tag:"Suite", forever:true,
+  desc:"Guías de leveo con rutas por facción y raza, base de misiones, navegación entre zonas y nombres en español. Alternativa a Polestar y Follow The Arrow, con su propio mapa de ruta.",
+  cmd:null,
+  modules:[
+    ["SendaFH","0.7.1","Addon principal: guía activa y ventana."],
+    ["SendaFH_Guides","0.7.1","Las rutas de leveo."],
+    ["SendaFH_Guides_Alliance","0.7.1","Rutas de la Alianza."],
+    ["SendaFH_Guides_Horde","0.7.1","Rutas de la Horda."],
+    ["SendaFH_Guides_Dwarf","0.7.1","Ruta de enano."],
+    ["SendaFH_Guides_Gnome","0.7.1","Ruta de gnomo."],
+    ["SendaFH_Guides_Orc","0.7.1","Ruta de orco."],
+    ["SendaFH_Guides_Troll","0.7.1","Ruta de trol."],
+    ["SendaFH_Nav","0.7.1","Cálculo de rutas y waypoints."],
+    ["SendaFH_Nav_EK","0.7.1","Navegación de Rápidos del Este."],
+    ["SendaFH_Nav_Kalimdor","0.7.1","Navegación de Kalimdor."],
+    ["SendaFH_QuestDB","0.7.1","Base de datos de misiones."],
+    ["SendaFH_ItemDB","0.7.1","Base de datos de objetos."],
+    ["SendaFH_Codex","0.7.1","Textos y fichas de la guía."],
+    ["SendaFH_Guides_esES","0.7.1","Guías en español de España."],
+    ["SendaFH_Guides_esMX","0.7.1","Guías en español de Latinoamérica."],
+    ["SendaFH_Names_esES","0.7.1","Nombres de criaturas y objetos en español de España."],
+    ["SendaFH_Names_esMX","0.7.1","Nombres en español de Latinoamérica."]
   ]
 },
 {
@@ -1008,6 +1047,11 @@ const DATA = [
     ["Mastercraft","2.0.4","Ventana de profesiones, recetas y ganancias."],
     ["Mastercraft_Inbox","2.0.4","Pedidos de creación que llegan desde getmastercraft.com."]
   ]
+},
+{
+  id:"huntersguide", name:"Hunter's Field Guide", cat:"personaje", ver:"1.5.0",
+  desc:"Diario de bestias del cazador: al usar Conocimiento de bestias guarda qué enseña cada animal y en qué zonas aparece, con los que ya tienes domados marcados.",
+  cmd:null
 },
 {
   id:"betterfishing", name:"Better Fishing", cat:"personaje", ver:"66",
